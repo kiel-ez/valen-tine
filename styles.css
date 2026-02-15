@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    flex-direction: column;
+    font-family: 'Pixelify Sans', sans-serif;
+    
+    /* BACKGROUND GRADIENT */
+    background: linear-gradient(135deg, #ffc0cb 0%, #ff9a9e 50%, #fad0c4 100%);
+    background-attachment: fixed;
+    
+    color: #4A0404;
+    margin: 0;
+    overflow: hidden; 
+}
+
+/* --- CLICK TO ENTER OVERLAY --- */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffc0cb; /* Same pink as bg */
+    z-index: 9999; /* Sit on top of EVERYTHING */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: opacity 0.5s ease;
+}
+
+#overlay h1 {
+    font-size: 3rem;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* --- MAIN CONTENT --- */
+.container {
+    z-index: 10;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0px #ff9a9e;
+}
+
+/* --- THE LETTER BOX --- */
+#letter {
+    /* Pixel Art Card Style */
+    background: #ffffff;
+    color: #4A0404;
+    border: 4px solid #4A0404;
+    box-shadow: 15px 15px 0px rgba(74, 4, 4, 0.2);
+    
+    width: 90vw;
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto; /* Scrollable */
+    
+    padding: 30px;
+    margin: 20px auto;
+    
+    font-family: 'Pixelify Sans', sans-serif; 
+    font-size: 1.2rem;
+    line-height: 1.6;
+    text-align: left;
+    
+    position: relative;
+    z-index: 2000;
+}
+
+/* Custom Scrollbar for Letter */
+#letter::-webkit-scrollbar { width: 15px; }
+#letter::-webkit-scrollbar-track { background: #ffe6eb; border-left: 4px solid #4A0404; }
+#letter::-webkit-scrollbar-thumb { background: #ff69b4; border: 2px solid #4A0404; }
+
+/* Letter Animation */
+.hidden { display: none; }
+.pop-up {
+    display: block !important;
+    animation: jellyPop 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+}
+
+@keyframes jellyPop {
+    0% { opacity: 0; transform: scale(0.5) translateY(50px); }
+    70% { transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* --- BUTTONS --- */
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    background-color: #ffc0cb;
+    cursor: pointer;
+    border: 4px outset #ff69b4;
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 1.5rem;
+    transition: transform 0.1s;
+    box-shadow: 3px 3px 0px #4A0404;
+}
+
+#no {
+    position: relative; /* Starts in the center */
+    transition: 0.2s ease-out; /* Smooth movement */
+    z-index: 1000; /* Always on top */
+}
+
+#yes:hover {
+    transform: scale(1.1);
+    background-color: #ff69b4;
+}
+
+/* --- FALLING PEONIES --- */
+.falling-img {
+    position: fixed;
+    top: -10%;
+    z-index: -1;
+    pointer-events: none;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    width: 50px; 
+    height: auto;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0.7; }
+}
+
+/* --- MOBILE ADJUSTMENTS (iPhone 16 Support) --- */
+@media screen and (max-width: 600px) {
+    
+    /* 1. Shrink the Main Title */
+    h1 {
+        font-size: 2.5rem; /* Was 4rem */
+        line-height: 1.2;
+    }
+
+    /* 2. Fix the Subtitle text wrapping */
+    #sub-text {
+        font-size: 1.2rem;
+        padding: 0 20px; /* Add breathing room on sides */
+        text-align: center;
+    }
+
+    /* 3. Adjust the Letter Box */
+    #letter {
+        width: 90vw;       /* Use 90% of screen width */
+        max-height: 70vh;  /* Leave room at top/bottom */
+        padding: 20px;     /* Less padding inside */
+        font-size: 1rem;   /* Smaller text for readability */
+        margin-top: 10px;
+    }
+
+    /* 4. Button Sizing */
+    button {
+        padding: 10px 20px; /* Slightly smaller touch targets */
+        font-size: 1.2rem;
+    }
+
+    /* 5. Keep buttons side-by-side but closer */
+    .buttons {
+        gap: 15px;
+        flex-direction: row; /* Keep them side-by-side */
+    }
+
+    /* 6. Make falling peonies smaller so they don't cover text */
+    .falling-img {
+        width: 35px; /* Was 50px */
+    }
+
+    /* 7. Overlay (Click to Enter) Text */
+    #overlay h1 {
+        font-size: 2rem;
+    }
+}
